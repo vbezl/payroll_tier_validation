@@ -15,4 +15,5 @@ class HrPayslip(models.Model):
         res = super(HrPayslip, self)._get_under_validation_exceptions()
         res.append("line_ids")
         res.append("number")
+        res.append("worked_days_line_ids")
         return res
