@@ -2,7 +2,7 @@
 {
     "name": "Payroll Tier Validation",
     "summary": "Extends the functionality of Payroll Payslip to support a tier validation process.",
-    "version": "13.0.1.0.0",
+    "version": "14.0.1.0.0",
     "category": "Payroll",
     "website": "https://www.partnerguesthouse.com",
     "author": "Partner Guest House",
