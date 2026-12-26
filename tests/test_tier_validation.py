@@ -7,9 +7,8 @@ from .common import setup_test_model, teardown_test_model
 from .tier_validation_tester import TierValidationTester
 
 
-@common.at_install(False)
-@common.post_install(True)
-class TestPayrollTierValidation(common.SavepointCase):
+@common.tagged("post_install", "-at_install")
+class TestPayrollTierValidation(common.TransactionCase):
     @classmethod
     def setUpClass(cls):
         super(TestPayrollTierValidation, cls).setUpClass()

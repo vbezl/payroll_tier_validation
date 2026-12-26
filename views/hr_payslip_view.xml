@@ -78,7 +78,21 @@
                     name="review_ids"
                     widget="tier_validation"
                     attrs="{'invisible':[('review_ids', '=', [])]}"
-                />
+                >
+                    <tree>
+                        <field name="id" />
+                        <field name="name" />
+                        <field name="sequence" />
+                        <field name="requested_by" />
+                        <field name="status" />
+                        <field name="display_status" />
+                        <field name="todo_by" />
+                        <field name="done_by" />
+                        <field name="reviewed_date" />
+                        <field name="reviewed_formated_date" />
+                        <field name="comment" />
+                    </tree>
+                </field>
             </form>
         </field>
     </record>
