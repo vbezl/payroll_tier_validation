@@ -53,14 +53,17 @@ class HrPayslip(models.Model):
         # An empty selection means the current user has no eligible tier.
         if tiers is not False and not tiers:
             return
-        reviews = (tiers or self.review_ids).with_context(payroll_review_decision=PAYROLL_REVIEW_DECISION)
-        return super()._validate_tier(reviews)
+        # OCA also builds review recordsets from the payslip environment.
+        slip = self.with_context(payroll_review_decision=PAYROLL_REVIEW_DECISION)
+        reviews = (tiers or slip.review_ids).with_env(slip.env)
+        return super(HrPayslip, slip)._validate_tier(reviews)
 
     def _rejected_tier(self, tiers=False):
         if tiers is not False and not tiers:
             return
-        reviews = (tiers or self.review_ids).with_context(payroll_review_decision=PAYROLL_REVIEW_DECISION)
-        return super()._rejected_tier(reviews)
+        slip = self.with_context(payroll_review_decision=PAYROLL_REVIEW_DECISION)
+        reviews = (tiers or slip.review_ids).with_env(slip.env)
+        return super(HrPayslip, slip)._rejected_tier(reviews)
 
     def _check_state_conditions(self, vals):
         if vals.get("state") == "done":

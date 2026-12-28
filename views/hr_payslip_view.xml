@@ -77,7 +77,7 @@
                     widget="tier_validation"
                     invisible="not review_ids"
                 >
-                    <tree>
+                    <list>
                         <field name="id" />
                         <field name="name" />
                         <field name="sequence" />
@@ -89,7 +89,7 @@
                         <field name="reviewed_date" />
                         <field name="reviewed_formated_date" />
                         <field name="comment" />
-                    </tree>
+                    </list>
                 </field>
             </form>
         </field>
