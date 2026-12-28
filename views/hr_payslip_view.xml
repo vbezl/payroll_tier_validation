@@ -11,13 +11,13 @@
                 <button
                     name="request_validation"
                     string="Request Validation"
-                    attrs="{'invisible': ['|','|',('need_validation', '!=', True),('rejected','=',True),('state','not in',['draft','verify'])]}"
+                    invisible="((need_validation != True or rejected) or state not in ['draft', 'verify'])"
                     type="object"
                 />
                 <button
                     name="restart_validation"
                     string="Restart Validation"
-                    attrs="{'invisible': ['|',('review_ids', '=', []),('state','not in',['draft','verify'])]}"
+                    invisible="(not review_ids or state not in ['draft', 'verify'])"
                     type="object"
                 />
             </button>
@@ -28,9 +28,7 @@
                 <div
                     class="alert alert-warning"
                     role="alert"
-                    attrs="{'invisible': ['|', '|', '|',
-                     ('validated', '=', True), ('state', 'not in', ['draft','verify']),
-                     ('rejected', '=', True), ('review_ids', '=', [])]}"
+                    invisible="(((validated or state not in ['draft', 'verify']) or rejected) or not review_ids)"
                     style="margin-bottom:0px;"
                 >
                     <p><i class="fa fa-info-circle" />This payslip needs to be
@@ -39,7 +37,7 @@
                         <button
                             name="validate_tier"
                             string="Validate"
-                            attrs="{'invisible': [('can_review', '=', False)]}"
+                            invisible="not can_review"
                             type="object"
                             class="oe_inline oe_button btn-success"
                             icon="fa-thumbs-up"
@@ -47,7 +45,7 @@
                         <button
                             name="reject_tier"
                             string="Reject"
-                            attrs="{'invisible': [('can_review', '=', False)]}"
+                            invisible="not can_review"
                             type="object"
                             class="btn-icon btn-danger"
                             icon="fa-thumbs-down"
@@ -57,7 +55,7 @@
                 <div
                     class="alert alert-success"
                     role="alert"
-                    attrs="{'invisible': ['|', '|', ('validated', '!=', True), ('state', 'not in', ['draft','verify']), ('review_ids', '=', [])]}"
+                    invisible="((validated != True or state not in ['draft', 'verify']) or not review_ids)"
                     style="margin-bottom:0px;"
                 >
                     <p><i class="fa fa-thumbs-up" /> Operation has been <b
@@ -66,7 +64,7 @@
                 <div
                     class="alert alert-danger"
                     role="alert"
-                    attrs="{'invisible': ['|', '|', ('rejected', '!=', True), ('state', 'not in', ['draft','verify']), ('review_ids', '=', [])]}"
+                    invisible="((rejected != True or state not in ['draft', 'verify']) or not review_ids)"
                     style="margin-bottom:0px;"
                 >
                     <p><i class="fa fa-thumbs-down" /> Operation has been <b
@@ -77,7 +75,7 @@
                 <field
                     name="review_ids"
                     widget="tier_validation"
-                    attrs="{'invisible':[('review_ids', '=', [])]}"
+                    invisible="not review_ids"
                 >
                     <tree>
                         <field name="id" />

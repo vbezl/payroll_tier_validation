@@ -41,11 +41,24 @@ class HrPayslip(models.Model):
         if self.filtered(lambda slip: slip._reviews_approved()):
             raise ValidationError(_("Restart validation before changing approved payslip lines."))
 
+    def request_validation(self):
+        reviews = super().request_validation()
+        for slip in self:
+            if slip.review_ids.filtered(lambda review: review.status == "waiting"):
+                slip.review_ids._compute_can_review()
+        self.invalidate_recordset(["need_validation"])
+        return reviews
+
     def _validate_tier(self, tiers=False):
+        # An empty selection means the current user has no eligible tier.
+        if tiers is not False and not tiers:
+            return
         reviews = (tiers or self.review_ids).with_context(payroll_review_decision=PAYROLL_REVIEW_DECISION)
         return super()._validate_tier(reviews)
 
     def _rejected_tier(self, tiers=False):
+        if tiers is not False and not tiers:
+            return
         reviews = (tiers or self.review_ids).with_context(payroll_review_decision=PAYROLL_REVIEW_DECISION)
         return super()._rejected_tier(reviews)
 
