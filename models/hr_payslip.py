@@ -43,9 +43,6 @@ class HrPayslip(models.Model):
 
     def request_validation(self):
         reviews = super().request_validation()
-        for slip in self:
-            if slip.review_ids.filtered(lambda review: review.status == "waiting"):
-                slip.review_ids._compute_can_review()
         self.invalidate_recordset(["need_validation"])
         return reviews
 

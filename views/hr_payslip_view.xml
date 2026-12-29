@@ -11,7 +11,7 @@
                 <button
                     name="request_validation"
                     string="Request Validation"
-                    invisible="((need_validation != True or rejected) or state not in ['draft', 'verify'])"
+                    invisible="((need_validation != True or validation_status == 'rejected') or state not in ['draft', 'verify'])"
                     type="object"
                 />
                 <button
@@ -23,12 +23,11 @@
             </button>
             <header position="after">
                 <field name="need_validation" invisible="1" />
-                <field name="validated" invisible="1" />
-                <field name="rejected" invisible="1" />
+                <field name="validation_status" invisible="1" />
                 <div
                     class="alert alert-warning"
                     role="alert"
-                    invisible="(((validated or state not in ['draft', 'verify']) or rejected) or not review_ids)"
+                    invisible="(((validation_status == 'validated' or state not in ['draft', 'verify']) or validation_status == 'rejected') or not review_ids)"
                     style="margin-bottom:0px;"
                 >
                     <p><i class="fa fa-info-circle" />This payslip needs to be
@@ -55,7 +54,7 @@
                 <div
                     class="alert alert-success"
                     role="alert"
-                    invisible="((validated != True or state not in ['draft', 'verify']) or not review_ids)"
+                    invisible="((validation_status != 'validated' or state not in ['draft', 'verify']) or not review_ids)"
                     style="margin-bottom:0px;"
                 >
                     <p><i class="fa fa-thumbs-up" /> Operation has been <b
@@ -64,7 +63,7 @@
                 <div
                     class="alert alert-danger"
                     role="alert"
-                    invisible="((rejected != True or state not in ['draft', 'verify']) or not review_ids)"
+                    invisible="((validation_status != 'rejected' or state not in ['draft', 'verify']) or not review_ids)"
                     style="margin-bottom:0px;"
                 >
                     <p><i class="fa fa-thumbs-down" /> Operation has been <b
@@ -110,7 +109,7 @@
                 <filter
                     name="tier_validated"
                     string="Validated"
-                    domain="[('validated', '=', True)]"
+                    domain="[('validation_status', '=', 'validated')]"
                     help="Payslips validated and ready to be confirmed"
                 />
             </filter>

@@ -22,10 +22,9 @@ class InheritedTierReview(models.Model):
                 raise ValidationError(_("A new payslip review must be waiting or pending."))
         return super().create(vals_list)
 
-    @api.depends("definition_id.approve_sequence")
-    def _compute_can_review(self):
+    def _update_review_status(self):
         reviews = self.with_context(payroll_review_pending=PAYROLL_REVIEW_PENDING)
-        return super(InheritedTierReview, reviews)._compute_can_review()
+        return super(InheritedTierReview, reviews)._update_review_status()
 
     def write(self, vals):
         if "status" in vals and self.env.context.get("payroll_review_decision") is not PAYROLL_REVIEW_DECISION:
